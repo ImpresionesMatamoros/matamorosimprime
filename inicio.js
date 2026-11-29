@@ -73,24 +73,18 @@ for (const link of document.querySelectorAll('a[href="#productos"]')) {
 
 const product = document.querySelector("#product");
 const form = document.querySelector("#quote");
-const message = document.querySelector("#message");
-const result = document.querySelector("#result");
 const quoteStatus = document.querySelector("#status");
 
-function clearRequest() {
-  result.hidden = true;
-  quoteStatus.textContent = "";
-}
+form.addEventListener("input", () => { quoteStatus.textContent = ""; });
 
-form.addEventListener("input", clearRequest);
 for (const link of document.querySelectorAll("[data-product]")) {
   link.addEventListener("click", () => {
     product.value = link.dataset.product;
-    clearRequest();
+    quoteStatus.textContent = "";
   });
 }
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const quantity = document.querySelector("#quantity").value;
   const details = document.querySelector("#details").value.trim();
@@ -100,21 +94,40 @@ form.addEventListener("submit", (event) => {
     "Cantidad: " + quantity,
   ];
   if (details) lines.push("Detalles: " + details);
-  message.value = lines.join("\n");
-  result.hidden = false;
-  quoteStatus.textContent = "Solicitud lista para copiar.";
-  message.focus();
-});
-
-document.querySelector("#copy").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(message.value);
-    quoteStatus.textContent = "Solicitud copiada.";
-  } catch {
-    message.focus();
-    message.select();
-    quoteStatus.textContent = "El texto está seleccionado para que lo copies.";
+  const body = encodeURIComponent(lines.join("\n"));
+  if (event.submitter?.id === "email-quote") {
+    const email = document.querySelector("#quote-email");
+    if (!email.value.trim()) {
+      quoteStatus.textContent = "Escribe tu correo para que podamos responderte.";
+      email.focus();
+      return;
+    }
+    const button = event.submitter;
+    button.disabled = true;
+    quoteStatus.textContent = "Enviando solicitud…";
+    try {
+      const response = await fetch("/api/cotizacion", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          product: product.value,
+          quantity: Number(quantity),
+          details,
+          email: email.value.trim(),
+          website: document.querySelector("#quote-website").value,
+        }),
+      });
+      if (!response.ok || !(await response.json()).sent) throw new Error("delivery");
+      quoteStatus.textContent = "Recibimos tu solicitud. Te responderemos por correo.";
+    } catch {
+      quoteStatus.textContent = "No se pudo enviar. Intenta de nuevo o continúa por WhatsApp.";
+    } finally {
+      button.disabled = false;
+    }
+    return;
   }
+  quoteStatus.textContent = "Revisa y envía el mensaje en WhatsApp.";
+  location.href = "https://wa.me/19565612970?text=" + body;
 });
 
 document.addEventListener("click", (event) => {

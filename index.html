@@ -24,8 +24,8 @@
     <link rel="canonical" href="https://matamorosimprime.com/" />
     <link rel="icon" href="./marca.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./escaparate.css" />
-    <link rel="stylesheet" href="./matamoros.css" />
-    <script src="./inicio.js?v=catalogo-1" defer=""></script>
+    <link rel="stylesheet" href="./matamoros.css?v=cotiza-3" />
+    <script src="./inicio.js?v=cotiza-3" defer=""></script>
     <title>Matamoros Imprime | Impresiones en Matamoros</title>
     <link rel="stylesheet" href="./navegacion.css" />
     <script src="./navegacion.js?v=lonas-1" defer=""></script>
@@ -89,7 +89,7 @@
                 </button>
               </form>
             </div>
-            <a href="#cotizar" class="mx-header-quote">Preparar cotización</a>
+            <a class="mx-header-quote" href="https://wa.me/19565612970?text=Hola%2C%20Matamoros%20Imprime.%20Quisiera%20cotizar%20un%20trabajo%20de%20impresi%C3%B3n.">Cotizar por WhatsApp</a>
           </div>
           <nav
             class="mx-nav"
@@ -142,9 +142,8 @@
                       >Explorar productos</a
                     ><a
                       class="hidden rounded-full border border-[#193e27]/25 md:inline-flex bg-white/70 px-5 py-3 text-sm font-bold text-[#193e27] transition hover:bg-white mx-hero-secondary"
-                      href="#cotizar"
-                      data-product="Lonas"
-                      >Cotizar una lona</a
+                      href="https://wa.me/19565612970?text=Hola%2C%20Matamoros%20Imprime.%20Quisiera%20cotizar%20una%20lona."
+                      >Cotizar una lona por WhatsApp</a
                     >
                   </div>
                 </div>
@@ -448,11 +447,10 @@
               <div class="container-site mx-quote-grid">
                 <div>
                   <h2 class="display text-3xl sm:text-4xl">
-                    Prepara tu cotización
+                    Cotiza tu pedido
                   </h2>
                   <p>
-                    Elige el producto e indica la cantidad y las medidas. Podrás
-                    copiar tu solicitud y compartirla con la imprenta.
+                    Indica qué necesitas y la cantidad. Continúa por WhatsApp o déjanos tu correo para que podamos responderte.
                   </p>
                 </div>
                 <form id="quote">
@@ -489,17 +487,14 @@
                       placeholder="Ej. Medida de 120 × 80 cm, para exterior"
                     ></textarea>
                   </label>
-                  <button class="mx-button" type="submit">
-                    Generar solicitud
-                  </button>
-                  <div id="result" hidden="">
-                    <label
-                      >Solicitud para compartir
-                      <textarea id="message" rows="5" readonly=""></textarea>
-                    </label>
-                    <button class="mx-button" id="copy" type="button">
-                      Copiar solicitud
-                    </button>
+                  <label>Correo para responderte
+                    <input type="email" id="quote-email" maxlength="254" autocomplete="email" aria-describedby="email-help" />
+                  </label>
+                  <p id="email-help">Solo se requiere si envías la solicitud por correo.</p>
+                  <div hidden><input id="quote-website" tabindex="-1" autocomplete="off" /></div>
+                  <div class="mx-contact-actions">
+                    <button class="mx-button" type="submit">Continuar en WhatsApp</button>
+                    <button id="email-quote" type="submit" class="mx-email-button">Enviar solicitud por correo</button>
                   </div>
                   <p id="status" role="status"></p>
                 </form>

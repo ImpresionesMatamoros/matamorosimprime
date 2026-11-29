@@ -304,3 +304,11 @@
   }
 }
 
+
+.mx-contact-actions { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+.mx-contact-actions a:not(.mx-button) { text-decoration: underline; }
+.mx-email-button { padding: .65rem .85rem; border: 1px solid currentColor; border-radius: .5rem; }
+.mx-example-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.mx-example-gallery figure { margin: 0; }
+.mx-example-gallery img { width: 100%; height: auto; border-radius: .75rem; }
+.mx-example-gallery figcaption, .mx-gallery-note { margin-top: .4rem; }
