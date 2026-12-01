@@ -1,0 +1,13 @@
+.guide-main { width: 100%; }
+.guide-main h1 { max-width: 24ch; font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.06; }
+.guide-body { max-width: 70ch; margin-inline: auto; }
+.guide-body section { margin-block: 2rem; }
+.guide-body h2, .guide-list h2 { margin-bottom: .55rem; font-size: 1.4rem; font-weight: 750; line-height: 1.25; }
+.guide-main p { line-height: 1.65; }
+.guide-list { display: grid; gap: 1.15rem; margin: 2rem 0; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
+.guide-list article { border-top: 3px solid var(--palm); padding-top: 1rem; }
+.guide-list a, .guide-body a:not(.mx-button) { text-decoration: underline; text-underline-offset: .18em; }
+.guide-next { margin-block: 1.5rem; }
+.guide-photo { margin-top: 1.25rem; }
+.guide-photo img { width: 100%; max-width: 30rem; height: auto; border-radius: .6rem; }
+.guide-photo figcaption { margin-top: .35rem; font-size: .85rem; }
