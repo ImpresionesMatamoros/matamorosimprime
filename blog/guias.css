@@ -11,3 +11,7 @@
 .guide-photo { margin-top: 1.25rem; }
 .guide-photo img { width: 100%; max-width: 30rem; height: auto; border-radius: .6rem; }
 .guide-photo figcaption { margin-top: .35rem; font-size: .85rem; }
+.guide-cover { margin-block: 1.25rem 2rem; }
+.guide-cover img, .guide-thumb { width: 100%; height: auto; border-radius: .6rem; }
+.guide-thumb { margin-bottom: .85rem; }
+.guide-cover figcaption { margin-top: .4rem; font-size: .85rem; }
