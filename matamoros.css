@@ -312,3 +312,11 @@
 .mx-example-gallery figure { margin: 0; }
 .mx-example-gallery img { width: 100%; height: auto; border-radius: .75rem; }
 .mx-example-gallery figcaption, .mx-gallery-note { margin-top: .4rem; }
+
+.mx-recommendation-list { display:grid; grid-auto-flow:column; grid-auto-columns:min(76%, 21rem); gap:1rem; list-style:none; padding:0 0 .7rem; margin:1rem 0 0; overflow-x:auto; scroll-snap-type:x mandatory; }
+.mx-recommendation-list li { scroll-snap-align:start; }
+.mx-recommendation-list a { display:block; height:100%; border:1px solid #dce6cf; border-radius:1rem; overflow:hidden; background:white; color:#173329; text-decoration:none; }
+.mx-recommendation-list a:focus-visible { outline:3px solid #285842; outline-offset:-3px; }
+.mx-recommendation-list img { display:block; width:100%; height:auto; aspect-ratio:5 / 3; object-fit:cover; }
+.mx-recommendation-list span { display:block; padding:.85rem 1rem; font-weight:700; }
+@media (min-width: 760px) { .mx-recommendation-list { grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible; } }
