@@ -75,7 +75,19 @@ const product = document.querySelector("#product");
 const form = document.querySelector("#quote");
 const quoteStatus = document.querySelector("#status");
 
-form.addEventListener("input", () => { quoteStatus.textContent = ""; });
+function quoteAnalytics() {
+  return {
+    cta_location: 'quote_form',
+    product_id: product.selectedOptions[0]?.dataset.analyticsId,
+  };
+}
+
+form.addEventListener("input", () => {
+  quoteStatus.textContent = "";
+  if (form.dataset.started) return;
+  form.dataset.started = "true";
+  window.trackStorefront?.("quote_start", quoteAnalytics());
+});
 
 for (const link of document.querySelectorAll("[data-product]")) {
   link.addEventListener("click", () => {
@@ -89,7 +101,7 @@ form.addEventListener("submit", async (event) => {
   const quantity = document.querySelector("#quantity").value;
   const details = document.querySelector("#details").value.trim();
   const lines = [
-    "Hola, Matamoros Imprime. Quisiera pedir una cotización.",
+    "Hola, Matamoros Imprime. Vengo de la página y quisiera una cotización.",
     "Producto: " + product.value,
     "Cantidad: " + quantity,
   ];
@@ -103,6 +115,7 @@ form.addEventListener("submit", async (event) => {
       return;
     }
     const button = event.submitter;
+    if (button.disabled) return;
     button.disabled = true;
     quoteStatus.textContent = "Enviando solicitud…";
     try {
@@ -118,6 +131,7 @@ form.addEventListener("submit", async (event) => {
         }),
       });
       if (!response.ok || !(await response.json()).sent) throw new Error("delivery");
+      window.trackStorefront?.("generate_lead", quoteAnalytics());
       quoteStatus.textContent = "Recibimos tu solicitud. Te responderemos por correo.";
     } catch {
       quoteStatus.textContent = "No se pudo enviar. Intenta de nuevo o continúa por WhatsApp.";
@@ -127,6 +141,7 @@ form.addEventListener("submit", async (event) => {
     return;
   }
   quoteStatus.textContent = "Revisa y envía el mensaje en WhatsApp.";
+  window.trackStorefront?.("whatsapp_click", quoteAnalytics());
   location.href = "https://wa.me/19565612970?text=" + body;
 });
 
@@ -137,8 +152,9 @@ document.addEventListener("click", (event) => {
   updateCatalog();
 });
 
-const requestedProduct = new URLSearchParams(location.search)
-  .get("producto")
+const quoteParams = new URLSearchParams(location.search);
+const productId = quoteParams.get("producto_id");
+const requestedProduct = quoteParams.get("producto")
   ?.trim()
   .replace(/\s+/g, " ");
 if (requestedProduct && requestedProduct.length <= 100) {
@@ -148,7 +164,11 @@ if (requestedProduct && requestedProduct.length <= 100) {
   if (existing) {
     product.value = existing.value;
   } else {
-    product.add(new Option(requestedProduct, requestedProduct, false, true));
+    const option = new Option(requestedProduct, requestedProduct, false, true);
+    if (["lonas", "bolsas-personalizadas", "carteles-tabloide-11x17"].includes(productId)) {
+      option.dataset.analyticsId = productId;
+    }
+    product.add(option);
   }
   if (location.hash === "#cotizar") {
     window.addEventListener(

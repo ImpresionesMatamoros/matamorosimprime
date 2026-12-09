@@ -1,13 +1,7 @@
 <!doctype html>
 <html lang="es-MX">
   <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T91XHMQMN5"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { window.dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', 'G-T91XHMQMN5');
-    </script>
+    <script src="/analytics.js" defer></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
@@ -32,7 +26,7 @@
     <link rel="icon" href="./marca.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./escaparate.css" />
     <link rel="stylesheet" href="./matamoros.css?v=cotiza-3" />
-    <script src="./inicio.js?v=cotiza-3" defer=""></script>
+    <script src="./inicio.js?v=medicion-1" defer=""></script>
     <title>Matamoros Imprime | Impresiones en Matamoros</title>
     <link rel="stylesheet" href="./navegacion.css" />
     <script src="./navegacion.js?v=lonas-1" defer=""></script>
@@ -135,13 +129,12 @@
                   <h1
                     class="display mt-3 max-w-xl text-[clamp(29px,8.1vw,40px)] md:mt-4 md:text-[48px] lg:text-[58px]"
                   >
-                    Imprime lo que imaginas.
+                    Lonas, letreros e impresión personalizada en Matamoros.
                   </h1>
                   <p
                     class="mt-4 hidden max-w-lg text-[17px] leading-relaxed text-[#3d5544] md:block"
                   >
-                    Lonas, letreros e impresos para tu negocio, tu evento o tu
-                    próxima idea.
+                    Imprime lo que imaginas para tu negocio, evento o próxima promoción.
                   </p>
                   <div class="mt-3 flex flex-wrap gap-3 md:mt-5">
                     <a
@@ -149,9 +142,10 @@
                       href="#productos"
                       >Explorar productos</a
                     ><a
-                      class="hidden rounded-full border border-[#193e27]/25 md:inline-flex bg-white/70 px-5 py-3 text-sm font-bold text-[#193e27] transition hover:bg-white mx-hero-secondary"
-                      href="https://wa.me/19565612970?text=Hola%2C%20Matamoros%20Imprime.%20Quisiera%20cotizar%20una%20lona."
-                      >Cotizar una lona por WhatsApp</a
+                      class="inline-flex rounded-full border border-[#193e27]/25 bg-white/70 px-5 py-3 text-sm font-bold text-[#193e27] transition hover:bg-white mx-hero-secondary"
+                      href="https://wa.me/19565612970?text=Hola%2C%20Matamoros%20Imprime.%20Vengo%20de%20la%20p%C3%A1gina%20y%20quisiera%20una%20cotizaci%C3%B3n."
+                      data-contact-location="home_hero"
+                      >Cotizar por WhatsApp</a
                     >
                   </div>
                 </div>
@@ -482,14 +476,14 @@
                       >Producto
                       <select id="product" required="">
                         <option value="">Selecciona un producto</option>
-                        <option>Lonas</option>
-                        <option>Letreros</option>
-                        <option>Tarjetas de presentación</option>
-                        <option>Menús</option>
-                        <option>Calcomanías de vinil</option>
-                        <option>Volantes</option>
-                        <option>Etiquetas</option>
-                        <option>Otro proyecto</option>
+                        <option data-analytics-id="lonas">Lonas</option>
+                        <option data-analytics-id="letreros">Letreros</option>
+                        <option data-analytics-id="tarjetas-de-presentacion">Tarjetas de presentación</option>
+                        <option data-analytics-id="menus">Menús</option>
+                        <option data-analytics-id="calcomanias-de-vinil">Calcomanías de vinil</option>
+                        <option data-analytics-id="volantes">Volantes</option>
+                        <option data-analytics-id="etiquetas">Etiquetas</option>
+                        <option data-analytics-id="otro-proyecto">Otro proyecto</option>
                       </select>
                     </label>
                     <label
