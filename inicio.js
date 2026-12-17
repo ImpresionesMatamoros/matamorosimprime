@@ -19,7 +19,9 @@ function updateCatalog() {
   const count = cards.reduce((matches, card) => {
     const matchesCategory =
       category === "todos" || category === card.dataset.group;
-    const keywords = searchable(card.textContent + " " + (card.dataset.keywords || ""));
+    const keywords = searchable(
+      [card.textContent, card.dataset.quote, card.dataset.keywords].join(" "),
+    );
     const matchesSearch = query.every((word) => keywords.includes(word));
     card.hidden = !matchesCategory || !matchesSearch;
     return matches + Number(!card.hidden);
