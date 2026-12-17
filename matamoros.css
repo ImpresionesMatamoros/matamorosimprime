@@ -157,6 +157,30 @@
 .mx-product-caption {
   color: #40554b;
 }
+.mx-more-products {
+  margin-top: 1rem;
+}
+.mx-more-products summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding-block: 0.65rem;
+}
+.mx-catalog-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.65rem;
+}
+.mx-catalog-links a {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--mist);
+  font-weight: 650;
+}
+.mx-catalog-links a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  border-color: var(--ink);
+}
 .mx-catalog-status {
   margin-bottom: 0.85rem;
   font-weight: 650;
