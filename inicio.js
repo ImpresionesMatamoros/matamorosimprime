@@ -2,7 +2,9 @@ const searchForm = document.querySelector("#buscar");
 const searchInput = document.querySelector("#buscar-producto");
 const catalog = document.querySelector("#productos");
 const catalogStatus = document.querySelector("#catalog-status");
-const cards = [...document.querySelectorAll(".mx-product")];
+const moreProducts = catalog.querySelector(".mx-more-products");
+const caption = document.querySelector("#catalog-caption");
+const cards = [...catalog.querySelectorAll("[data-group]")];
 const filters = [...document.querySelectorAll("[data-filter]")];
 
 let category = "todos";
@@ -12,16 +14,24 @@ function searchable(text) {
 }
 
 function updateCatalog() {
-  const query = searchable(searchInput.value.trim()).split(/\s+/);
+  const term = searchable(searchInput.value.trim());
+  const query = term.split(/\s+/);
   const count = cards.reduce((matches, card) => {
     const matchesCategory =
       category === "todos" || category === card.dataset.group;
-    const matchesSearch = query.every((word) =>
-      searchable(card.textContent).includes(word),
-    );
+    const keywords = searchable(card.textContent + " " + (card.dataset.keywords || ""));
+    const matchesSearch = query.every((word) => keywords.includes(word));
     card.hidden = !matchesCategory || !matchesSearch;
     return matches + Number(!card.hidden);
   }, 0);
+
+  caption.hidden = !catalog.querySelector(".mx-product:not([hidden])");
+  moreProducts.hidden = !moreProducts.querySelector("a:not([hidden])");
+  const filtered = Boolean(term) || category !== "todos";
+  moreProducts.open = filtered;
+  moreProducts.querySelector("summary").textContent = filtered
+    ? "Fichas de producto"
+    : "Ver más productos";
 
   for (const filter of filters) {
     filter.setAttribute(
@@ -72,6 +82,19 @@ for (const link of document.querySelectorAll('a[href="#productos"]')) {
 }
 
 const product = document.querySelector("#product");
+// Los nombres del catálogo deben coincidir con los enlaces de cotización de las fichas.
+const otherProject = product.querySelector('[data-analytics-id="otro-proyecto"]');
+const existingLabels = new Set([...product.options].map(option => option.value));
+for (const card of cards) {
+  const label = card.dataset.quote || card.querySelector("h3")?.textContent.trim() || card.textContent.trim();
+  if (!existingLabels.has(label)) {
+    const option = new Option(label, label);
+    if (card.dataset.analyticsId) option.dataset.analyticsId = card.dataset.analyticsId;
+    product.add(option, otherProject);
+    existingLabels.add(label);
+  }
+}
+
 const form = document.querySelector("#quote");
 const quoteStatus = document.querySelector("#status");
 
