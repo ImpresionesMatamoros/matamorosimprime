@@ -104,6 +104,7 @@ const detailsField = document.querySelector("#details");
 const detailsHelp = document.querySelector("#details-help");
 const defaultDetailsPlaceholder = detailsField.placeholder;
 const detailsByProduct = new Map([
+  ["Etiquetas de papel y calcomanías de vinil", "Pon en Cantidad el tiraje que quieres comparar para cada material. En Detalles incluye medida, envase y si estará en contacto con humedad. Indica cuántas piezas necesitas por diseño."],
   ["Playeras personalizadas", "En Cantidad pon el total. En Detalles desglosa las tallas, tela y color, ubicación de cada diseño, si tienes arte o una referencia y la fecha. Ej.: 20 playeras negras: 4 S, 8 M, 6 L y 2 XL; logo al pecho y número atrás."],
   ["Serigrafía", "En Cantidad pon el total de prendas. En Detalles separa los grupos por ubicación del diseño, color y talla. Ej.: 24 playeras negras: 16 solo al frente (8 M y 8 L) y 8 al frente y espalda (4 M y 4 L)."],
   ["Bordado", "Indica en Detalles si tú llevas las prendas, cuántas son de cada tipo, talla, color y ubicación. Ej.: 10 piezas propias: 6 polos negros (3 M y 3 L), logo al pecho izquierdo; 4 gorras negras, logo al frente."],
@@ -116,11 +117,13 @@ const detailsByProduct = new Map([
   ["Calcomanías de vinil", "En Cantidad pon las piezas. En Detalles indica corte y medida final: círculo de 5 cm de diámetro para bolsas o logotipo al contorno de 7 × 4 cm para cajas. Consulta acabado y precio."],
   ["Banners retráctiles para exposiciones", "Si ya tienes la base, indica que necesitas solo la gráfica, modelo si lo conoces y ancho × alto de la impresión anterior. Ej.: 1 gráfica de 85 × 200 cm para base propia. Si tienes fotos del mecanismo o etiqueta, avisa y pregunta cómo compartirlas."],
   ["Transfers DTF", "En Cantidad pon el total de transfers. En Detalles indica si tú harás la aplicación y anota medida final y copias de cada gráfico. Ej.: 12 logos de pecho de 8 × 5 cm y 6 gráficos de espalda de 24 × 18 cm; total 18 transfers."],
-  ["DTF Gang Sheets", "En Detalles indica si tienes una hoja armada (ej.: 3 copias de la misma hoja) o diseños sueltos (12 gráficos A de 8 × 5 cm y 3 B de 20 × 16 cm). Si aún no sabes cuántas hojas necesitas, acláralo ahí y consulta antes de confirmar la cantidad. Pregunta cómo compartir los archivos."],
+  ["DTF Gang Sheets", "En Detalles indica si tienes una hoja armada (ej.: 3 copias de la misma hoja) o diseños sueltos (12 gráficos A de 8 × 5 cm y 3 B de 20 × 16 cm). Si aún no sabes cuántas hojas necesitas, usa el enlace de consulta para enviar medidas y copias en el chat."],
 ]);
 
 function updateDetailsHelp() {
   const help = detailsByProduct.get(product.value);
+  const sheetConsult = document.querySelector("#sheet-consult");
+  if (sheetConsult) sheetConsult.hidden = product.value !== "DTF Gang Sheets";
   detailsField.placeholder = help ? "Describe las especificaciones de tu pedido" : defaultDetailsPlaceholder;
   // El desplegable de producto puede conservarse si el HTML todavía no trae la ayuda.
   if (!detailsHelp) return;
@@ -154,7 +157,11 @@ for (const link of document.querySelectorAll("[data-product]")) {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const quantity = document.querySelector("#quantity").value;
+  const quantityField = document.querySelector("#quantity");
+  // WhatsApp ignores the optional email. Validate every field the message uses.
+  if (event.submitter?.id !== "email-quote" &&
+      ![product, quantityField, detailsField].every(field => field.reportValidity())) return;
+  const quantity = quantityField.value;
   const details = document.querySelector("#details").value.trim();
   const lines = [
     "Hola, Matamoros Imprime. Vengo de la página y quisiera una cotización.",
@@ -165,6 +172,11 @@ form.addEventListener("submit", async (event) => {
   const body = encodeURIComponent(lines.join("\n"));
   if (event.submitter?.id === "email-quote") {
     const email = document.querySelector("#quote-email");
+    if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      quoteStatus.textContent = "Revisa tu correo. Escribe una dirección completa, por ejemplo nombre@ejemplo.com.";
+      email.focus();
+      return;
+    }
     if (!email.value.trim()) {
       quoteStatus.textContent = "Escribe tu correo para que podamos responderte.";
       email.focus();
