@@ -242,6 +242,11 @@
 .mx-quote textarea {
   resize: vertical;
 }
+.mx-quote #details-help {
+  margin: -0.35rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
 .mx-quote select {
   appearance: none;
   padding-right: 2rem;
