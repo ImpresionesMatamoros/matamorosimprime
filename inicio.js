@@ -100,6 +100,36 @@ for (const card of cards) {
 const form = document.querySelector("#quote");
 const quoteStatus = document.querySelector("#status");
 
+const detailsField = document.querySelector("#details");
+const detailsHelp = document.querySelector("#details-help");
+const defaultDetailsPlaceholder = detailsField.placeholder;
+const detailsByProduct = new Map([
+  ["Playeras personalizadas", "En Cantidad pon el total. En Detalles desglosa las tallas, tela y color, ubicación de cada diseño, si tienes arte o una referencia y la fecha. Ej.: 20 playeras negras: 4 S, 8 M, 6 L y 2 XL; logo al pecho y número atrás."],
+  ["Serigrafía", "En Cantidad pon el total de prendas. En Detalles separa los grupos por ubicación del diseño, color y talla. Ej.: 24 playeras negras: 16 solo al frente (8 M y 8 L) y 8 al frente y espalda (4 M y 4 L)."],
+  ["Bordado", "Indica en Detalles si tú llevas las prendas, cuántas son de cada tipo, talla, color y ubicación. Ej.: 10 piezas propias: 6 polos negros (3 M y 3 L), logo al pecho izquierdo; 4 gorras negras, logo al frente."],
+  ["Polos con logo para uniformes en Matamoros", "En Detalles indica tallas, color, lado del pecho, ancho aproximado del logo y qué letras deben leerse. Ej.: 12 polos azul marino, logo de 7 cm al pecho izquierdo; nombre legible, considerar impresión. Si tienes el original, pregunta cómo compartirlo."],
+  ["Playeras personalizadas para grupos escolares", "En Cantidad pon el total. En Detalles separa tallas infantiles y de adulto, color, fecha y cuántas llevarían nombres. Ej.: 18: 10 infantiles M, 4 adultos M y 4 adultos L; 10 con nombres distintos. Acuerda después cómo compartir la lista."],
+  ["Polos personalizados", "En Cantidad pon el total. En Detalles desglosa las tallas, color, ubicación del logo y preferencia de bordado o impresión. Ej.: 6 polos negros, 2 M y 4 L, logo en el pecho; quisiera cotizar bordado."],
+  ["Gafetes", "Indica si ya tienes cordones, tipo y medida del broche, y medida del gafete por separado. Ej.: 20 gafetes para expositores, medida del gafete por definir, broche propio con abertura de 10 mm; confirmar compatibilidad. Si tienes fotos, avisa y pregunta cómo compartirlas."],
+  ["Manteles personalizados", "En Cantidad pon el total. En Detalles separa cada medida de mesa (largo × ancho × alto), tipo de mantel, logo y acceso. Ej.: 3 manteles: 2 elásticos para mesas de 183 × 76 × 74 cm, logo al frente; 1 rectangular para mesa de 244 × 76 × 74 cm, logo al frente y acceso posterior."],
+  ["Boletos para eventos", "En Cantidad pon el total de boletos. En Detalles separa cada tipo, tiraje, folio inicial y si el talón repite el número. Ej.: 100 boletos: 80 generales desde 0001 y 20 preferentes desde 0101; talones con folio igual."],
+  ["Calcomanías de vinil", "En Cantidad pon las piezas. En Detalles indica corte y medida final: círculo de 5 cm de diámetro para bolsas o logotipo al contorno de 7 × 4 cm para cajas. Consulta acabado y precio."],
+  ["Banners retráctiles para exposiciones", "Si ya tienes la base, indica que necesitas solo la gráfica, modelo si lo conoces y ancho × alto de la impresión anterior. Ej.: 1 gráfica de 85 × 200 cm para base propia. Si tienes fotos del mecanismo o etiqueta, avisa y pregunta cómo compartirlas."],
+  ["Transfers DTF", "En Cantidad pon el total de transfers. En Detalles indica si tú harás la aplicación y anota medida final y copias de cada gráfico. Ej.: 12 logos de pecho de 8 × 5 cm y 6 gráficos de espalda de 24 × 18 cm; total 18 transfers."],
+  ["DTF Gang Sheets", "En Detalles indica si tienes una hoja armada (ej.: 3 copias de la misma hoja) o diseños sueltos (12 gráficos A de 8 × 5 cm y 3 B de 20 × 16 cm). Si aún no sabes cuántas hojas necesitas, acláralo ahí y consulta antes de confirmar la cantidad. Pregunta cómo compartir los archivos."],
+]);
+
+function updateDetailsHelp() {
+  const help = detailsByProduct.get(product.value);
+  detailsField.placeholder = help ? "Describe las especificaciones de tu pedido" : defaultDetailsPlaceholder;
+  // El desplegable de producto puede conservarse si el HTML todavía no trae la ayuda.
+  if (!detailsHelp) return;
+  detailsHelp.textContent = help ?? "";
+  detailsHelp.hidden = !help;
+}
+
+product.addEventListener("change", updateDetailsHelp);
+
 function quoteAnalytics() {
   return {
     cta_location: 'quote_form',
@@ -117,6 +147,7 @@ form.addEventListener("input", () => {
 for (const link of document.querySelectorAll("[data-product]")) {
   link.addEventListener("click", () => {
     product.value = link.dataset.product;
+    updateDetailsHelp();
     quoteStatus.textContent = "";
   });
 }
@@ -203,3 +234,5 @@ if (requestedProduct && requestedProduct.length <= 100) {
     );
   }
 }
+
+updateDetailsHelp();
