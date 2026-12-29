@@ -6,6 +6,9 @@ const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf
 const script = read("inicio.js");
 const home = read("index.html");
 const cases = [
+  ["productos/bolsas-personalizadas", "Bolsas personalizadas", "describe el contenido"],
+  ["productos/posters", "Pósters", "50 × 70 cm"],
+  ["pedidos/carteles-tabloide-11x17-matamoros", "Carteles en tabloide 11 × 17 en Matamoros", "color al borde"],
   ["productos/playeras-personalizadas", "Playeras personalizadas", "20 playeras negras: 4 S, 8 M, 6 L y 2 XL"],
   ["pedidos/donde-imprimir-camisetas-en-matamoros", "Playeras personalizadas", "20 playeras negras: 4 S, 8 M, 6 L y 2 XL"],
   ["productos/serigrafia", "Serigrafía", "16 solo al frente"],
@@ -100,7 +103,7 @@ function runPage(url) {
 
 for (const [path, value, example] of cases) {
   const html = read(path + "/index.html");
-  const links = [...html.matchAll(/href="([^"]+)"\s*>\s*Cotizar (?:este producto|por correo)\s*<\/a/gi)];
+  const links = [...html.matchAll(/href="([^"]+)"\s*>\s*(?:Cotizar (?:este producto|por correo)|Preparar solicitud por correo)\s*<\/a/gi)];
   assert.ok(links.length, "CTA local ausente: " + path);
   const url = decode(links[0][1]);
   assert.equal(new URL(url, "https://matamorosimprime.com").searchParams.get("producto"), value, path);

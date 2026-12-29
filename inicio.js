@@ -104,6 +104,9 @@ const detailsField = document.querySelector("#details");
 const detailsHelp = document.querySelector("#details-help");
 const defaultDetailsPlaceholder = detailsField.placeholder;
 const detailsByProduct = new Map([
+  ["Bolsas personalizadas", "En Cantidad indica cuántas bolsas necesitas. En Detalles escribe el uso, las medidas en cm y si tienes diseño. Si no sabes la medida, describe el contenido y sus dimensiones."],
+  ["Pósters", "En Cantidad indica el número de pósters. En Detalles escribe ancho y alto con unidad, orientación y lugar de uso. Ejemplo: 50 × 70 cm, vertical, para vitrina."],
+  ["Carteles en tabloide 11 × 17 en Matamoros", "En Cantidad escribe cuántos carteles quieres. En Detalles indica el tamaño del archivo original, la distancia de lectura y si necesitas color al borde. Por WhatsApp puedes adjuntar tu PDF en el chat."],
   ["Etiquetas de papel y calcomanías de vinil", "Pon en Cantidad el tiraje que quieres comparar para cada material. En Detalles incluye medida, envase y si estará en contacto con humedad. Indica cuántas piezas necesitas por diseño."],
   ["Playeras personalizadas", "En Cantidad pon el total. En Detalles desglosa las tallas, tela y color, ubicación de cada diseño, si tienes arte o una referencia y la fecha. Ej.: 20 playeras negras: 4 S, 8 M, 6 L y 2 XL; logo al pecho y número atrás."],
   ["Serigrafía", "En Cantidad pon el total de prendas. En Detalles separa los grupos por ubicación del diseño, color y talla. Ej.: 24 playeras negras: 16 solo al frente (8 M y 8 L) y 8 al frente y espalda (4 M y 4 L)."],
