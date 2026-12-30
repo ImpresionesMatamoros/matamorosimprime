@@ -342,7 +342,7 @@ export default [
         "entries": [
           {
             "label": "Invitaciones personalizadas",
-            "hint": "Impresas, digitales y en 3D",
+            "hint": "Impresas, acrílicas y digitales",
             "href": "productos/invitaciones/"
           },
           {
