@@ -9,9 +9,11 @@
     "dtf-transfers": "productos/transferencia-dtf/",
     "embroidery": "productos/bordado/",
     "flyers": "productos/volantes/",
+    "invitations": "productos/invitaciones/",
     "menus": "productos/menus/",
     "name-badges": "productos/gafetes/",
     "paper-stickers": "productos/etiquetas-de-papel/",
+    "party-favors": "productos/recuerdos-para-fiestas/",
     "polos": "productos/polos-personalizados/",
     "posters": "productos/posters/",
     "roll-up-banners": "productos/banners-retractiles/",
@@ -279,6 +281,14 @@
         "impresos-para-evento": {
           "titulo": "Impresos para evento",
           "enlaces": {
+            "invitaciones": {
+              "texto": "Invitaciones personalizadas",
+              "ruta": "productos/invitaciones/"
+            },
+            "recuerdos-para-fiestas": {
+              "texto": "Recuerdos y artículos para fiestas",
+              "ruta": "productos/recuerdos-para-fiestas/"
+            },
             "flyers-y-programas": {
               "texto": "Flyers y programas",
               "ruta": "productos/volantes/"
@@ -288,7 +298,7 @@
               "ruta": "productos/menus/"
             },
             "boletos-e-invitaciones": {
-              "texto": "Boletos e invitaciones",
+              "texto": "Boletos para eventos",
               "ruta": "productos/boletos-para-eventos/"
             },
             "posters-de-evento": {

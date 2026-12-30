@@ -103,7 +103,11 @@ const quoteStatus = document.querySelector("#status");
 const detailsField = document.querySelector("#details");
 const detailsHelp = document.querySelector("#details-help");
 const defaultDetailsPlaceholder = detailsField.placeholder;
+const invitationHelp = "Indica el tipo de evento, la fecha, el modelo y los colores. Para invitaciones impresas, anota cuántas piezas necesitas. Para digitales, indica cuántos diseños distintos quieres.";
+const favorHelp = "Indica la fecha del evento, los colores y el nombre o tema. Si quieres combinar varios artículos, anota cuántos necesitas de cada uno.";
 const detailsByProduct = new Map([
+  ["Invitaciones personalizadas", invitationHelp],
+  ["Recuerdos y artículos para fiestas", favorHelp],
   ["Manteles con logotipo para mesas de bazar", "En Cantidad escribe cuántos manteles necesitas. En Detalles indica largo × ancho × alto de cada mesa, tipo de mantel, zona visible para el logo y si necesitas acceso por detrás. Adjunta la foto en el chat de WhatsApp."],
   ["Horarios y logotipos de vinil para vitrinas en Matamoros", "En Cantidad indica el total de piezas. En Detalles separa horario y logotipo. Anota ancho × alto y ubicación de cada uno, lado de lectura y si hay vinil anterior. Adjunta la foto en el chat de WhatsApp."],
   ["Bolsas personalizadas", "En Cantidad indica cuántas bolsas necesitas. En Detalles escribe el uso, las medidas en cm y si tienes diseño. Si no sabes la medida, describe el contenido y sus dimensiones."],
@@ -238,6 +242,14 @@ if (requestedProduct && requestedProduct.length <= 100) {
     product.value = existing.value;
   } else {
     const option = new Option(requestedProduct, requestedProduct, false, true);
+    const favors = cards.find(card => card.dataset.analyticsId === "recuerdos-para-fiestas");
+    if (/^invitacion(es)?\b/.test(searchable(requestedProduct))) {
+      detailsByProduct.set(requestedProduct, invitationHelp);
+      option.dataset.analyticsId = "invitaciones";
+    } else if (favors?.dataset.keywords?.split(" | ").includes(requestedProduct)) {
+      detailsByProduct.set(requestedProduct, favorHelp);
+      option.dataset.analyticsId = "recuerdos-para-fiestas";
+    }
     if (["lonas", "bolsas-personalizadas", "carteles-tabloide-11x17"].includes(productId)) {
       option.dataset.analyticsId = productId;
     }
