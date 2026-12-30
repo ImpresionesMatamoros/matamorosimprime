@@ -341,6 +341,16 @@ export default [
         "label": "Impresos para evento",
         "entries": [
           {
+            "label": "Invitaciones personalizadas",
+            "hint": "Impresas, digitales y en 3D",
+            "href": "productos/invitaciones/"
+          },
+          {
+            "label": "Recuerdos y artículos para fiestas",
+            "hint": "Cajas, vasos, juegos y decoración",
+            "href": "productos/recuerdos-para-fiestas/"
+          },
+          {
             "label": "Flyers y programas",
             "hint": "Color completo",
             "href": "productos/volantes/"
@@ -351,7 +361,7 @@ export default [
             "href": "productos/menus/"
           },
           {
-            "label": "Boletos e invitaciones",
+            "label": "Boletos para eventos",
             "hint": "Numerados · Desprendibles · Color completo",
             "href": "productos/boletos-para-eventos/"
           },

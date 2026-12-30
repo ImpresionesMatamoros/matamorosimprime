@@ -10,9 +10,11 @@
     "dtf-transfers",
     "embroidery",
     "flyers",
+    "invitations",
     "menus",
     "name-badges",
     "paper-stickers",
+    "party-favors",
     "polos",
     "posters",
     "roll-up-banners",
@@ -254,6 +256,14 @@
         {
           "id": "impresos-para-evento",
           "entradas": [
+            {
+              "id": "invitaciones",
+              "producto": "invitations"
+            },
+            {
+              "id": "recuerdos-para-fiestas",
+              "producto": "party-favors"
+            },
             {
               "id": "flyers-y-programas",
               "producto": "flyers"
