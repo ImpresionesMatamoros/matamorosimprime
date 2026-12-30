@@ -6,6 +6,8 @@ const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf
 const script = read("inicio.js");
 const home = read("index.html");
 const cases = [
+  ["pedidos/manteles-para-mesas-de-bazar", "Manteles con logotipo para mesas de bazar", "zona visible"],
+  ["pedidos/rotular-horarios-en-vitrinas-matamoros", "Horarios y logotipos de vinil para vitrinas en Matamoros", "separa horario"],
   ["productos/bolsas-personalizadas", "Bolsas personalizadas", "describe el contenido"],
   ["productos/posters", "Pósters", "50 × 70 cm"],
   ["pedidos/carteles-tabloide-11x17-matamoros", "Carteles en tabloide 11 × 17 en Matamoros", "color al borde"],
