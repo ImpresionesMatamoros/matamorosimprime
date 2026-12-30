@@ -104,6 +104,8 @@ const detailsField = document.querySelector("#details");
 const detailsHelp = document.querySelector("#details-help");
 const defaultDetailsPlaceholder = detailsField.placeholder;
 const detailsByProduct = new Map([
+  ["Manteles con logotipo para mesas de bazar", "En Cantidad escribe cuántos manteles necesitas. En Detalles indica largo × ancho × alto de cada mesa, tipo de mantel, zona visible para el logo y si necesitas acceso por detrás. Adjunta la foto en el chat de WhatsApp."],
+  ["Horarios y logotipos de vinil para vitrinas en Matamoros", "En Cantidad indica el total de piezas. En Detalles separa horario y logotipo. Anota ancho × alto y ubicación de cada uno, lado de lectura y si hay vinil anterior. Adjunta la foto en el chat de WhatsApp."],
   ["Bolsas personalizadas", "En Cantidad indica cuántas bolsas necesitas. En Detalles escribe el uso, las medidas en cm y si tienes diseño. Si no sabes la medida, describe el contenido y sus dimensiones."],
   ["Pósters", "En Cantidad indica el número de pósters. En Detalles escribe ancho y alto con unidad, orientación y lugar de uso. Ejemplo: 50 × 70 cm, vertical, para vitrina."],
   ["Carteles en tabloide 11 × 17 en Matamoros", "En Cantidad escribe cuántos carteles quieres. En Detalles indica el tamaño del archivo original, la distancia de lectura y si necesitas color al borde. Por WhatsApp puedes adjuntar tu PDF en el chat."],
