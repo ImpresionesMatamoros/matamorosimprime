@@ -116,6 +116,17 @@ for (const [path, value, example] of cases) {
   assert.equal(details.value, "");
   assert.equal(quantity.value, "");
 }
+for (const [name, example] of [
+  ["Invitación · Cumpleaños de etiqueta", /Reverso con texto pendiente/],
+  ["Invitación · Boda en blanco y negro", /Reverso con texto pendiente/],
+  ["Invitaciones personalizadas", /digitales/],
+  ["Números de mesa de acrílico personalizados", /1, 2, 5 y 8 pide 4 piezas/],
+]) {
+  const { product, help } = runPage("/?producto=" + encodeURIComponent(name) + "#cotizar");
+  assert.equal(product.value, name);
+  assert.equal(help.hidden, false);
+  assert.match(help.textContent, example);
+}
 const state = runPage("/?producto=Polos%20personalizados#cotizar");
 state.details.value = "Mis datos";
 state.quantity.value = "4";
