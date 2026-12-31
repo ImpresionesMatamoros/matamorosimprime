@@ -105,7 +105,9 @@ const detailsHelp = document.querySelector("#details-help");
 const defaultDetailsPlaceholder = detailsField.placeholder;
 const invitationHelp = "Indica el tipo de evento, la fecha, el modelo y los colores. Para invitaciones impresas, anota cuántas piezas necesitas. Para digitales, indica cuántos diseños distintos quieres.";
 const favorHelp = "Indica la fecha del evento, los colores y el nombre o tema. Si quieres combinar varios artículos, anota cuántos necesitas de cada uno.";
+const printedInvitationHelp = "En Cantidad cuenta cada invitación una sola vez. En Detalles indica una o dos caras y qué va en cada una. Ejemplo para dos caras: Frente con nombres. Reverso con texto pendiente. Incluye la fecha del evento, cuándo las necesitas, si quieres sobres y la medida si la sabes.";
 const detailsByProduct = new Map([
+  ["Números de mesa de acrílico personalizados", "En Cantidad pon el total de piezas. Por ejemplo, para las mesas 1, 2, 5 y 8 pide 4 piezas. En Detalles escribe la lista exacta, si se leerán por uno o ambos lados, las medidas, el acabado, si llevan logotipo y cuándo las necesitas."],
   ["Invitaciones personalizadas", invitationHelp],
   ["Recuerdos y artículos para fiestas", favorHelp],
   ["Manteles con logotipo para mesas de bazar", "En Cantidad escribe cuántos manteles necesitas. En Detalles indica largo × ancho × alto de cada mesa, tipo de mantel, zona visible para el logo y si necesitas acceso por detrás. Adjunta la foto en el chat de WhatsApp."],
@@ -244,7 +246,8 @@ if (requestedProduct && requestedProduct.length <= 100) {
     const option = new Option(requestedProduct, requestedProduct, false, true);
     const favors = cards.find(card => card.dataset.analyticsId === "recuerdos-para-fiestas");
     if (/^invitacion(es)?\b/.test(searchable(requestedProduct))) {
-      detailsByProduct.set(requestedProduct, invitationHelp);
+      const printed = ["Invitación · Cumpleaños de etiqueta", "Invitación · Boda en blanco y negro"].includes(requestedProduct);
+      detailsByProduct.set(requestedProduct, printed ? printedInvitationHelp : invitationHelp);
       option.dataset.analyticsId = "invitaciones";
     } else if (favors?.dataset.keywords?.split(" | ").includes(requestedProduct)) {
       detailsByProduct.set(requestedProduct, favorHelp);
