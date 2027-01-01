@@ -6,6 +6,7 @@ const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf
 const script = read("inicio.js");
 const home = read("index.html");
 const cases = [
+  ["productos/volantes", "Volantes", "10 × 15 cm"],
   ["pedidos/manteles-para-mesas-de-bazar", "Manteles con logotipo para mesas de bazar", "zona visible"],
   ["pedidos/rotular-horarios-en-vitrinas-matamoros", "Horarios y logotipos de vinil para vitrinas en Matamoros", "separa horario"],
   ["productos/bolsas-personalizadas", "Bolsas personalizadas", "describe el contenido"],
@@ -138,6 +139,8 @@ state.product.trigger("change");
 assert.equal(state.help.hidden, true);
 assert.equal(state.help.textContent, "");
 assert.equal(state.details.placeholder, placeholder);
+assert.doesNotMatch(placeholder, /120 × 80|exterior/);
+assert.match(runPage("/?producto=P%C3%B3sters#cotizar").help.textContent, /2 de 50 × 70 cm y 1 de 35 × 50 cm/);
 assert.equal(state.details.value, "Mis datos");
 assert.equal(state.quantity.value, "4");
 const direct = state.links.find(link => link.dataset.product === "Otro proyecto");
